@@ -1,0 +1,14 @@
+{
+    "categories": [
+        "platform"
+    ],
+    "content": "<!-- wp:paragraph --><p>Welcome to a reproducible WordPress platform with Project Sync.</p><!-- /wp:paragraph -->",
+    "menu_order": 0,
+    "slug": "welcome",
+    "status": "publish",
+    "tags": [
+        "git-first"
+    ],
+    "title": "Welcome",
+    "type": "post"
+}

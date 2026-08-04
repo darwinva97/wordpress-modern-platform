@@ -1,0 +1,24 @@
+{
+    "items": [
+        {
+            "classes": [],
+            "object": "page",
+            "object_slug": "home",
+            "order": 1,
+            "title": "Home",
+            "type": "post_type",
+            "url": "http://localhost:8080/"
+        },
+        {
+            "classes": [],
+            "object": "page",
+            "object_slug": "about",
+            "order": 2,
+            "title": "About",
+            "type": "post_type",
+            "url": "http://localhost:8080/about/"
+        }
+    ],
+    "name": "Main",
+    "slug": "main"
+}

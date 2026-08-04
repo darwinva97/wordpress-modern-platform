@@ -1,0 +1,56 @@
+{
+    "builder": "elementor",
+    "elementor": {
+        "data": [
+            {
+                "elType": "section",
+                "elements": [
+                    {
+                        "elType": "column",
+                        "elements": [
+                            {
+                                "elType": "widget",
+                                "id": "0bcd528",
+                                "settings": {
+                                    "header_size": "h1",
+                                    "title": "WordPress Modern Platform"
+                                },
+                                "widgetType": "heading"
+                            },
+                            {
+                                "elType": "widget",
+                                "id": "134bbb7",
+                                "settings": {
+                                    "editor": "A Git-first WordPress stack where content, configuration and release artifacts are reproducible from the repository."
+                                },
+                                "widgetType": "text-editor"
+                            }
+                        ],
+                        "id": "8d673b6",
+                        "isInner": false,
+                        "settings": {
+                            "_column_size": 100
+                        }
+                    }
+                ],
+                "id": "42c2fd3",
+                "isInner": false,
+                "settings": {
+                    "content_width": "boxed",
+                    "gap": "default"
+                }
+            }
+        ],
+        "edit_mode": "builder",
+        "page_settings": {
+            "hide_title": "yes"
+        },
+        "version": "3"
+    },
+    "menu_order": 0,
+    "slug": "home",
+    "status": "publish",
+    "template": "default",
+    "title": "Home",
+    "type": "page"
+}

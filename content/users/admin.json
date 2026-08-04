@@ -1,0 +1,8 @@
+{
+    "display_name": "Admin",
+    "email": "admin@example.test",
+    "login": "admin",
+    "roles": [
+        "administrator"
+    ]
+}

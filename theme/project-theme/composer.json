@@ -1,0 +1,10 @@
+{
+  "name": "wordpress-platform/project-theme",
+  "description": "Modern WordPress theme with Vite, TypeScript and TailwindCSS.",
+  "type": "wordpress-theme",
+  "version": "0.1.0",
+  "license": "MIT",
+  "require": {
+    "php": "^8.4"
+  }
+}

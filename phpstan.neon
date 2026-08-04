@@ -1,0 +1,11 @@
+parameters:
+  level: 7
+  bootstrapFiles:
+    - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+  paths:
+    - plugins/project-sync/src
+    - theme/project-theme
+  excludePaths:
+    - theme/project-theme/dist
+  scanFiles:
+    - plugins/project-sync/project-sync.php

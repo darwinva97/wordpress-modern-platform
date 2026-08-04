@@ -1,0 +1,15 @@
+{
+    "builder": "elementor",
+    "elementor": {
+        "data": [],
+        "edit_mode": "builder",
+        "page_settings": [],
+        "version": "3"
+    },
+    "menu_order": 0,
+    "slug": "site-header",
+    "status": "publish",
+    "template_type": "header",
+    "title": "Site Header",
+    "type": "elementor_library"
+}

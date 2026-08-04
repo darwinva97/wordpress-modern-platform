@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MYSQL_DATABASE: wordpress
+          MYSQL_USER: wordpress
+          MYSQL_PASSWORD: wordpress
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mariadb-admin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: bcmath, curl, dom, exif, gd, intl, mbstring, mysqli, pdo_mysql, redis, zip
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configure environment
+        run: |
+          cp .env.example .env
+          sed -i 's/WP_ENV=development/WP_ENV=testing/' .env
+          sed -i 's/DB_HOST=mariadb/DB_HOST=127.0.0.1/' .env
+          sed -i 's/WP_DEBUG=true/WP_DEBUG=false/' .env
+          sed -i 's/SCRIPT_DEBUG=true/SCRIPT_DEBUG=false/' .env
+
+      - name: Composer
+        run: |
+          composer validate --strict
+          composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Node
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: PHP quality
+        run: |
+          vendor/bin/phpstan analyse --memory-limit=1G
+          vendor/bin/phpcs
+          vendor/bin/phpunit
+
+      - name: Rebuild WordPress from Git content
+        run: |
+          vendor/bin/wp core install \
+            --path=web/wp \
+            --url=http://localhost:8080 \
+            --title="WordPress Modern Platform" \
+            --admin_user=admin \
+            --admin_password=password \
+            --admin_email=admin@example.test
+          vendor/bin/wp theme activate project-theme --path=web/wp
+          vendor/bin/wp plugin activate project-sync elementor --path=web/wp
+          vendor/bin/wp project validate --path=web/wp
+          vendor/bin/wp project import --path=web/wp
+          vendor/bin/wp project flush --path=web/wp
+          vendor/bin/wp project export --path=web/wp
+          git diff --exit-code -- content

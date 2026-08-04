@@ -1,0 +1,15 @@
+{
+  "name": "wordpress-platform/project-sync",
+  "description": "Git-first content synchronization for WordPress.",
+  "type": "wordpress-plugin",
+  "version": "0.1.0",
+  "license": "MIT",
+  "require": {
+    "php": "^8.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "WordPressPlatform\\ProjectSync\\": "src/"
+    }
+  }
+}

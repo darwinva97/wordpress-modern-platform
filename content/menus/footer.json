@@ -1,0 +1,15 @@
+{
+    "items": [
+        {
+            "classes": [],
+            "object": "page",
+            "object_slug": "about",
+            "order": 1,
+            "title": "About",
+            "type": "post_type",
+            "url": "http://localhost:8080/about/"
+        }
+    ],
+    "name": "Footer",
+    "slug": "footer"
+}

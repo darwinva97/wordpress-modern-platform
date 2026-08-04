@@ -1,0 +1,20 @@
+{
+    "contact_form_7": {
+        "form": "<label>Your name [text* your-name]</label>\n<label>Your email [email* your-email]</label>\n<label>Message [textarea your-message]</label>\n[submit \"Send\"]",
+        "mail": {
+            "body": "From: [your-name] <[your-email]>\n\n[your-message]",
+            "recipient": "admin@example.test",
+            "sender": "[your-name] <wordpress@example.test>",
+            "subject": "New contact message"
+        },
+        "mail_2": {
+            "active": false
+        },
+        "messages": []
+    },
+    "menu_order": 0,
+    "slug": "contact",
+    "status": "publish",
+    "title": "Contact",
+    "type": "wpcf7_contact_form"
+}

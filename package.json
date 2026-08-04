@@ -1,0 +1,40 @@
+{
+  "name": "wordpress-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config theme/project-theme/vite.config.ts",
+    "dev": "vite --host 0.0.0.0 --config theme/project-theme/vite.config.ts",
+    "format": "prettier --write .",
+    "lint": "eslint theme/project-theme/assets/src --ext .ts",
+    "prepare": "husky",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "postcss": "^8.4.0",
+    "prettier": "^3.3.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vite": "^8.2.0",
+    "vitest": "^4.1.10"
+  },
+  "lint-staged": {
+    "*.{ts,js,json,css,md,yml,yaml}": [
+      "prettier --write"
+    ],
+    "theme/project-theme/assets/src/**/*.ts": [
+      "eslint"
+    ],
+    "*.php": [
+      "php-cs-fixer fix"
+    ]
+  }
+}

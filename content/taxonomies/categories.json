@@ -1,0 +1,11 @@
+{
+    "items": [
+        {
+            "description": "Platform architecture and implementation notes.",
+            "name": "Platform",
+            "slug": "platform",
+            "taxonomy": "category"
+        }
+    ],
+    "taxonomy": "category"
+}

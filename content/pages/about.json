@@ -1,0 +1,9 @@
+{
+    "content": "<!-- wp:paragraph --><p>This project treats the database as a projection of files stored in Git.</p><!-- /wp:paragraph -->",
+    "menu_order": 1,
+    "slug": "about",
+    "status": "publish",
+    "template": "default",
+    "title": "About",
+    "type": "page"
+}
